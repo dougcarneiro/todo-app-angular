@@ -10,6 +10,9 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatSelectModule } from '@angular/material/select';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDividerModule } from '@angular/material/divider';
 
 @NgModule({
   declarations: [],
@@ -28,6 +31,9 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
       MatSelectModule,
       MatDatepickerModule,
       MatSlideToggleModule,
+      MatSidenavModule,
+      MatProgressSpinnerModule,
+      MatDividerModule,
   ],
   exports: [
     MatFormFieldModule,
@@ -43,6 +49,9 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
     MatSelectModule,
     MatDatepickerModule,
     MatSlideToggleModule,
+    MatSidenavModule,
+    MatProgressSpinnerModule,
+    MatDividerModule,
   ]
 })
 export class MaterialModule { }
