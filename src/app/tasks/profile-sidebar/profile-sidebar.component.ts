@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { TaskService } from '../../shared/services/task/task.service';
 import { MensagemSnackService } from '../../shared/services/message/snack.service';
 import { Router } from '@angular/router';
 import { getCurrentUserData, removeUserData } from '../../utils/localStorage';
+import { Task } from '../../shared/model/Task';
 
 @Component({
   selector: 'app-profile-sidebar',
@@ -11,6 +12,8 @@ import { getCurrentUserData, removeUserData } from '../../utils/localStorage';
   styleUrl: './profile-sidebar.component.css'
 })
 export class ProfileSidebarComponent implements OnInit {
+
+  @Input() tasks: Task[] = [];
 
   isOpen = false;
   isLoading = false;
@@ -31,9 +34,9 @@ export class ProfileSidebarComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const userData = getCurrentUserData();
-    this.userId = userData.user.id;
-    this.userEmail = userData.user.email;
+    this.userEmail = 'user@email.com';
+    this.userName = 'John Doe';
+    this.userCreatedAt = '01/01/2023';
   }
 
   get userFirstName(): string {
@@ -56,17 +59,9 @@ export class ProfileSidebarComponent implements OnInit {
 
   private fetchProfileData(): void {
     this.isLoading = true;
-    this.taskService.listar(this.userId).subscribe({
-      next: (tasks) => {
-        this.totalTasks = tasks.length;
-        this.completedTasks = tasks.filter(t => t.status === 'feito').length;
-        this.pendingTasks = tasks.filter(t => t.status === 'pendente').length;
-        this.isLoading = false;
-      },
-      error: () => {
-        this.snackService.erro('Erro ao carregar dados do perfil.');
-        this.isLoading = false;
-      }
-    });
+    this.totalTasks = this.tasks.length;
+    this.completedTasks = this.tasks.filter(t => t.status === 'feito').length;
+    this.pendingTasks = this.tasks.filter(t => t.status === 'pendente').length;
+    this.isLoading = false;
   }
 }

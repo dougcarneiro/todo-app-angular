@@ -1,4 +1,4 @@
-<mat-card class="{{cardColor}} {{isTaskDone() ? 'done-task': ''}} shadow-md rounded-lg p-4 relative overflow-y-auto !min-w-[30rem] !max-w-[30rem] !h-[26rem] font-montserrat">
+<mat-card class="{{cardColor}} {{isTaskDone() ? 'done-task': ''}} shadow-md rounded-lg p-4 relative overflow-y-auto w-full !min-w-0 sm:!min-w-[30rem] sm:!max-w-[30rem] !h-[26rem] font-montserrat">
   <div class="flex justify-end items-center space-x-2.5 mb-3">
     <mat-label class="text-md font-medium text-violet-900">Feito</mat-label>
     <mat-slide-toggle (toggleChange)="toggleSwitch()" [checked]="task.status === 'feito'"/>

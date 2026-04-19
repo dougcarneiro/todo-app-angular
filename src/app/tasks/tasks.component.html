@@ -19,7 +19,9 @@
   <app-pesquisa-task/>
 </div>
 
-<app-profile-sidebar/>
+<app-profile-sidebar
+  [tasks]="tasks"
+/>
 
 <app-listagem-task
   [tasks]="tasks"
