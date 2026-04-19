@@ -1,85 +1,90 @@
-# To-do-Angular
+# Todo App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.5.
+Gerenciador de tarefas com autenticação Firebase e backend REST. Permite criar, editar, priorizar e acompanhar tarefas com proteção de rotas por autenticação.
 
-## Developers
-Fernando Júlio da Silva Martins - 20231370025<br>
-Douglas Carneiro - 20231370002
+## Stack
 
-## Dependency (PDIST):
+- **Angular 19** (NgModule-based)
+- **Angular Material** — componentes de UI (tema azure-blue)
+- **Tailwind CSS v3** — utilitários de estilo
+- **Firebase Auth** (`@angular/fire`) — autenticação de usuários
+- **REST API** — backend externo em `http://localhost:8080` (Spring Boot)
 
-SPRING BOOT<br>
-[access repository](https://github.com/dougcarneiro/todo-spring)
+## Funcionalidades
 
+- Cadastro e login via Firebase Auth
+- CRUD completo de tarefas
+- Prioridade por tarefa: `baixa`, `normal`, `media`, `alta`
+- Status por tarefa: `pendente`, `feito`
+- Exclusão lógica (soft delete com `removido: true`)
+- Busca de tarefas
+- Sidebar de perfil com contadores de tarefas
+- Proteção de rotas com `AuthGuard` / `NoAuthGuard`
 
-# Technologies Used
+## Arquitetura
 
-## **Frontend**
-- **Framework:** Angular  
-- **Languages:** TypeScript, HTML  
-- **Styling:** Tailwind CSS, Angular Material 
-
-## **Backend**
-- **Framework:** Spring Boot  
-- **Language:** Java  
-- **Database:** PostgreSQL  
-
-## **Authentication & User Data**
-- **Authentication:** Firebase Authentication  
-- **User Data Storage:** Firestore
-
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
+```text
+src/app/
+├── auth/          # Login e cadastro
+├── tasks/         # Listagem, card, formulário, busca, sidebar de perfil
+├── shared/        # Serviços, guards, models, Material module
+│   ├── services/
+│   │   ├── auth-firebase/   # Implementação Firebase de IAuthService
+│   │   └── task/            # HTTP calls para o backend REST
+│   └── modules/
+│       └── material.module.ts  # Centraliza imports do Angular Material
+├── interfaces/    # IAuthService (abstract class para troca de backend)
+└── utils/         # Helpers de localStorage
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+**Fluxo de dados:**
 
-## Code scaffolding
+1. Firebase Auth autentica o usuário e salva `accessToken` + `userId` no localStorage
+2. Guards leem o localStorage para liberar ou bloquear rotas
+3. `TaskService` faz chamadas HTTP ao backend REST usando o token
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Pré-requisitos
 
-```bash
-ng generate component component-name
+- Node.js 18+
+- Angular CLI 19: `npm install -g @angular/cli`
+- Backend REST rodando em `http://localhost:8080`
+- Projeto Firebase configurado (ver seção abaixo)
+
+## Configuração do ambiente
+
+Edite `src/environments/environment.development.ts` com as credenciais do seu projeto Firebase e a URL do backend:
+
+```typescript
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:8080',
+  firebaseConfig: {
+    apiKey: '...',
+    authDomain: '...',
+    storageBucket: '...',
+    messagingSenderId: '...',
+    appId: '...',
+  }
+};
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Instalação
 
 ```bash
-ng generate --help
+npm install
 ```
 
-## Building
-
-To build the project run:
+## Comandos
 
 ```bash
-ng build
+npm start          # Dev server em http://localhost:4200
+npm run build      # Build de produção em dist/todo-app/
+npm test           # Testes unitários (Karma/Jasmine)
+npm run watch      # Build em modo watch
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Para rodar um único arquivo de teste:
 
 ```bash
-ng test
+npx ng test --include='**/task.service.spec.ts'
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

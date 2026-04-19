@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 npm start          # Dev server at http://localhost:4200 (uses environment.development.ts)
-npm run build      # Production build to dist/projeto-p4/
+npm run build      # Production build to dist/todo-app/
 npm test           # Karma/Jasmine tests
 npm run watch      # Dev build in watch mode
 ```
