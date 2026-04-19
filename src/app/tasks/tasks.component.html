@@ -18,23 +18,9 @@
 <div class="flex justify-center pt-9">
   <app-pesquisa-task/>
 </div>
-<div class="hidden md:block">
-  <button mat-fab extended
-  (click)="logout()"
-  class="!bg-violet-500 !text-white !rounded-lg !h-fit !py-3 !absolute bottom-8 !right-8 !z-[99] md:top-8"
-  >
-    <mat-icon>logout</mat-icon>
-    Sair
-  </button>
-</div>
-<div class="block md:hidden">
-  <button mat-fab
-  (click)="logout()"
-  class="!bg-violet-500 !text-white !rounded-lg !h-fit !py-3 !absolute bottom-8 !right-8 !z-[99] md:top-8"
-  >
-    <mat-icon>logout</mat-icon>
-  </button>
-</div>
+
+<app-profile-sidebar/>
+
 <app-listagem-task
   [tasks]="tasks"
   [noTasksLabel]="noTasksLabel"
