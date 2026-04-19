@@ -8,6 +8,7 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { CardTaskComponent } from './card-task/card-task.component';
 import { LogoModule } from "../shared/components/logo/logo.module";
 import { PesquisaTaskComponent } from './pesquisa-task/pesquisa-task.component';
+import { ProfileSidebarComponent } from './profile-sidebar/profile-sidebar.component';
 
 
 @NgModule({
@@ -17,6 +18,7 @@ import { PesquisaTaskComponent } from './pesquisa-task/pesquisa-task.component';
     TasksComponent,
     CardTaskComponent,
     PesquisaTaskComponent,
+    ProfileSidebarComponent,
   ],
   imports: [
     CommonModule,
